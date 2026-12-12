@@ -9,7 +9,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/api ./cmd/api \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/healthcheck ./cmd/healthcheck \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/dbcheck ./cmd/dbcheck
 
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 ARG VCS_REF=unknown
 LABEL org.opencontainers.image.revision=$VCS_REF
 RUN apk add --no-cache ca-certificates \
